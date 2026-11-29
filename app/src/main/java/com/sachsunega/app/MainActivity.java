@@ -383,7 +383,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @SuppressLint("HardwareIds")
-    private String getDeviceId() {
+    private String getAndroidDeviceUid() {
         String id = Settings.Secure.getString(getContentResolver(), Settings.Secure.ANDROID_ID);
         return id != null ? id : "apk_unknown";
     }
@@ -393,7 +393,7 @@ public class MainActivity extends AppCompatActivity {
         String nid = intent.getStringExtra(AppConfig.EXTRA_NOTIF_ID);
         if (nid == null || nid.isEmpty()) return;
         intent.removeExtra(AppConfig.EXTRA_NOTIF_ID);
-        String deviceId = getDeviceId();
+        String deviceId = getAndroidDeviceUid();
         new Thread(() -> {
             try {
                 String ep = AppConfig.API_BASE_URL + "/track-click?nid=" + Uri.encode(nid) + "&channel=apk&subId=" + Uri.encode(deviceId);
@@ -411,7 +411,7 @@ public class MainActivity extends AppCompatActivity {
         new Thread(() -> {
             try {
                 SharedPreferences prefs = getSharedPreferences("sachsunega_prefs", MODE_PRIVATE);
-                String deviceId = getDeviceId();
+                String deviceId = getAndroidDeviceUid();
                 String endpoint = AppConfig.API_BASE_URL + "/register-apk";
                 HttpURLConnection conn = (HttpURLConnection) new URL(endpoint).openConnection();
                 conn.setRequestMethod("POST");
