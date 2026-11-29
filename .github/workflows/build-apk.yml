@@ -1,9 +1,13 @@
-name: Build Android APK
+name: Build SachSunega APK
 
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -26,8 +30,13 @@ jobs:
       - name: Build Release APK
         run: gradle assembleRelease --no-daemon
 
-      - name: Upload APK Artifact
+      - name: Rename APK to SachSunega.apk
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk dist/SachSunega.apk
+
+      - name: Upload SachSunega.apk
         uses: actions/upload-artifact@v4
         with:
-          name: app-release-apk
-          path: app/build/outputs/apk/release/*.apk
+          name: SachSunega-APK
+          path: dist/SachSunega.apk
